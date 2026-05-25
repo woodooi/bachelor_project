@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(npm list *)",
+      "Bash(where node *)",
+      "PowerShell(node --version)",
+      "PowerShell(npm list -g docx 2>$null)",
+      "PowerShell(Test-Path \"C:\\\\Users\\\\admin\\\\Documents\\\\PlatformIO\\\\Projects\\\\compass\\\\Практика_Бакалавр.docx\" ; \\(Get-Item \"C:\\\\Users\\\\admin\\\\Documents\\\\PlatformIO\\\\Projects\\\\compass\\\\Практика_Бакалавр.docx\"\\).Length)",
+      "PowerShell($word = New-Object -ComObject Word.Application; $word.Visible = $false; $doc = $word.Documents.Open\\(\"C:\\\\Users\\\\admin\\\\Desktop\\\\БКР\\\\Методичка_констр.doc\"\\); $text = $doc.Content.Text; $doc.Close\\(\\); $word.Quit\\(\\); $text | Out-File -FilePath \"C:\\\\Users\\\\admin\\\\Desktop\\\\БКР\\\\Методичка_констр.txt\" -Encoding utf8; Write-Output \"Done\")"
+    ]
+  }
+}
