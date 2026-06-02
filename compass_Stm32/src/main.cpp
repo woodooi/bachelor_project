@@ -233,7 +233,13 @@ void process_scan_data() {
     }
     
     last_res.f_mean = sum_F / point_count;
-    last_res.f_var = (max_F - min_F) / 2.0f; 
+    // Ripple обчислюється як RMS-відхилення модуля поля від середнього
+    float sum_sq_dev = 0.0f;
+    for (int i=0; i<point_count; i++) {
+        float dev = F_arr[i] - last_res.f_mean;
+        sum_sq_dev += dev * dev;
+    }
+    last_res.f_rms = sqrtf(sum_sq_dev / point_count);
     Serial.print("Max F : "); Serial.println(max_F);
     Serial.print("Min F : "); Serial.println(min_F);
 
@@ -249,7 +255,7 @@ void process_scan_data() {
     Serial.print(" pZ="); Serial.println(phases[2]);
 
     Serial.print("F_mean: "); Serial.print(last_res.f_mean);
-    Serial.print(" F_var: "); Serial.println(last_res.f_var);
+    Serial.print(" F_rms: "); Serial.println(last_res.f_rms);
     
     // Simulate bounds
     last_res.px_ok = (fabs(90.0f - last_res.px) < PHASE_BOUND);
@@ -260,7 +266,7 @@ void process_scan_data() {
     float f_diff = last_res.f_mean - ref;
     
     last_res.f_ok = (fabs(f_diff) < F_BOUND);
-    last_res.var_ok = (last_res.f_var < 0.5f);
+    last_res.rms_ok = (last_res.f_rms < 0.5f);
     
     float db_x, sp_x, db_y, sp_y, db_z, sp_z;
     MathEngine::calculate_snr(proc_x, degs, point_count, db_x, sp_x);
@@ -296,8 +302,8 @@ void process_scan_data() {
         last_res.msg = "FAIL: Curve ZX " + String(curve_err_z, 1) + String((char)247);
         last_res.status = "RED";
         Hardware::set_led(LED_RED);
-    } else if (!last_res.var_ok) {
-        last_res.msg = "FAIL: F jitter " + String(last_res.f_var, 1) + "uT";
+    } else if (!last_res.rms_ok) {
+        last_res.msg = "FAIL: F jitter " + String(last_res.f_rms, 1) + "uT";
         last_res.status = "RED";
         Hardware::set_led(LED_RED);
     } else if (!last_res.f_ok) {

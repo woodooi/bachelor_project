@@ -21,8 +21,8 @@ struct TestResults {
     
     float f_mean;
     bool f_ok;
-    float f_var;
-    bool var_ok;
+    float f_rms;
+    bool rms_ok;
     
     float sx, sy, sz; // gain scalars
     

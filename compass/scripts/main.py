@@ -423,7 +423,7 @@ class MultiAxisAnalyzerApp:
         verdict, reasons = mmath.evaluate_quality(self.f_plot, phases)
         
         f_mean = float(np.mean(self.f_plot)) if self.f_plot else 0.0
-        f_var = float(max(self.f_plot) - min(self.f_plot)) if self.f_plot else 0.0
+        f_rms = float(np.std(self.f_plot)) if self.f_plot else 0.0
         
         err = self._phase_error_components(phases)
         phase_err_avg = (abs(err["xy"]) + abs(err["yz"]) + abs(err["zx"])) / 3.0
@@ -438,7 +438,7 @@ class MultiAxisAnalyzerApp:
             "verdict": verdict,
             "reasons": reasons,
             "f_mean": f_mean,
-            "f_var": f_var
+            "f_rms": f_rms
         }
 
     def _log_metrics(self, metrics):
@@ -491,7 +491,7 @@ class MultiAxisAnalyzerApp:
             f"Gain: Sx={sx:.3f} Sy={sy:.3f} Sz={sz:.3f}\n"
             f"SNR[dB] X/Y/Z={snr_db['x']:.1f}/{snr_db['y']:.1f}/{snr_db['z']:.1f}\n"
             f"Exp dPhase sigma[deg] XY={pair_sigma['xy']:.2f} YZ={pair_sigma['zy']:.2f} ZX={pair_sigma['zx']:.2f}\n"
-            f"Field F: {metrics['f_mean']:.2f} uT, Var: {metrics['f_var']:.2f} uT (Ref: {self.f_ref:.2f})"
+            f"Field F: {metrics['f_mean']:.2f} uT, RMS: {metrics['f_rms']:.2f} uT (Ref: {self.f_ref:.2f})"
         )
         
         txt_artist = self.gui.fig.text(0.5, 0.02, info_text, ha='center', fontsize=10, 
@@ -534,8 +534,8 @@ class MultiAxisAnalyzerApp:
         metrics = self._calculate_current_metrics()
         verdict = metrics['verdict']
         f_mean = metrics['f_mean']
-        f_var = metrics['f_var']
-        f_ripple = f_var / 2.0
+        f_rms = metrics['f_rms']
+        f_ripple = f_rms
         p_xy, p_yz, p_zx = metrics['phases']
         
         if verdict == "green":

@@ -162,8 +162,8 @@ class CompassGUI:
 
         if datasets[3]:
             f_mean = sum(datasets[3]) / len(datasets[3])
-            f_var = (max(datasets[3]) - min(datasets[3])) / 2
-            self.lbl_f_val.config(text=f"F: {f_mean:.2f} uT, Var: +-{f_var:.2f} uT (Ref: {self.f_ref:.2f})")
+            f_rms = float(np.std(datasets[3]))
+            self.lbl_f_val.config(text=f"F: {f_mean:.2f} uT, RMS: {f_rms:.2f} uT (Ref: {self.f_ref:.2f})")
 
         self.canvas.draw_idle()
 

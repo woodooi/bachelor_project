@@ -57,7 +57,7 @@ void UI::showResultsScreen(const TestResults& res, int page) {
         display.print("F -/"); display.print(res.wmm_value, 1);
     }
 
-    // F and Variance in Yellow Zone
+    // F and RMS in Yellow Zone
     float ref = res.has_fcal_value ? res.fcal_value : res.wmm_value;
     float f_diff = res.f_mean - ref;
     
@@ -70,7 +70,7 @@ void UI::showResultsScreen(const TestResults& res, int page) {
     // --- BODY (Blue zone: 16-63 px) ---
     if (page == 1) {
         display.setCursor(0, 18);
-        display.print("Fvar+-"); display.print(res.f_var, 2); display.print("uT "); display.print(res.var_ok ? "OK" : "FAIL");
+        display.print("Frms="); display.print(res.f_rms, 2); display.print("uT "); display.print(res.rms_ok ? "OK" : "FAIL");
         
         // XY, YZ, ZX and phase error
         display.setCursor(0, 28);

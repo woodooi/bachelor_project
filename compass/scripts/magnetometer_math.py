@@ -354,8 +354,8 @@ class MagnetometerMath:
         err_yx, err_zy, err_xz = abs(p_yx - 90.0), abs(p_zy - 180.0), abs(p_xz - 90.0)
         max_phase_err = max(err_yx, err_zy, err_xz)
         
-        # Ripple обчислюється як напіврозмах (max - min) / 2.0
-        f_var = (max(f_plot) - min(f_plot)) / 2.0
+        # Ripple обчислюється як RMS-відхилення модуля поля від середнього
+        f_rms = float(np.std(f_plot))
         f_mean = np.mean(f_plot)
 
         reasons = []
@@ -378,15 +378,15 @@ class MagnetometerMath:
             reasons.append(f"F_mean ({f_mean:.1f} мкТл) поза межами [36.2..54.9]")
         statuses.append(status_f_mean)
 
-        # 3. F Ripple (Half-variance) Check
-        status_f_var = "green"
-        if f_var > 1.0:
-            status_f_var = "red"
-            reasons.append(f"Високі пульсації F: {f_var:.2f} мкТл (> 1.0)")
-        elif f_var > 0.5:
-            status_f_var = "yellow"
-            reasons.append(f"Підвищені пульсації F: {f_var:.2f} мкТл (> 0.5)")
-        statuses.append(status_f_var)
+        # 3. F Ripple (RMS) Check
+        status_f_rms = "green"
+        if f_rms > 1.0:
+            status_f_rms = "red"
+            reasons.append(f"Високі пульсації F: {f_rms:.2f} мкТл (> 1.0)")
+        elif f_rms > 0.5:
+            status_f_rms = "yellow"
+            reasons.append(f"Підвищені пульсації F: {f_rms:.2f} мкТл (> 0.5)")
+        statuses.append(status_f_rms)
 
         # Aggregate Verdict
         if "red" in statuses:
@@ -441,7 +441,7 @@ class MagnetometerMath:
 
         p_yx, p_zy, p_xz = phases
         max_phase_err = max(abs(p_yx - 90.0), abs(p_zy - 180.0), abs(p_xz - 90.0))
-        f_ripple = (max(f_plot) - min(f_plot)) / 2.0
+        f_ripple = float(np.std(f_plot))
         f_abs_diff = abs(np.mean(f_plot) - f_ref)
 
         snr_db = snr_info.get("snr_db", {})
